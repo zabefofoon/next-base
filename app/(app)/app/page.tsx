@@ -1,10 +1,16 @@
-import TransitionPage from "@/app/components/TransitionPage";
 import Link from "next/link";
+
+const CHILD_COUNT = 15;
 
 export default function App() {
   return (
-    <TransitionPage>
-      <Link href="/">app</Link>
-    </TransitionPage>
+    <div className="flex-1 flex flex-col">
+      <div className="h-13 border-b flex items-center sticky top-0 bg-white">main header</div>
+      {Array.from({ length: CHILD_COUNT }, (_, index) => index + 1).map((id) => (
+        <Link key={id} href={`/app/child/${id}`} className="p-3 border-b">
+          child {id} page
+        </Link>
+      ))}
+    </div>
   );
 }
