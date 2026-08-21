@@ -1,8 +1,17 @@
-import { Suspense } from "react";
 import CreateItemForm from "@/app/_components/CreateItemForm";
 import ItemFeed from "@/app/_components/ItemFeed";
-import { listItems, PAGE_SIZE } from "@/app/_data/items";
+import { PAGE_SIZE } from "@/app/_data/items";
 
+/**
+ * 목록을 서버에서 읽지 않는다.
+ *
+ * 목록의 주인이 TanStack 캐시로 넘어갔으므로, 서버가 첫 페이지를 렌더해봤자
+ * 캐시가 이미 차 있으면 버려진다. 그런데도 세그먼트를 다시 서버 렌더하느라
+ * 탭을 오갈 때마다 그 시간만큼 스켈레톤이 보였다.
+ *
+ * 데이터를 걷어내면 이 페이지는 순수한 셸이라 서버 왕복이 필요 없고, 돌아왔을 때
+ * 캐시에서 즉시 그려진다. 대가는 첫 방문 시 목록이 HTML 에 실려 오지 않는 것.
+ */
 export default function App() {
   return (
     <div className="flex-1 flex flex-col">
@@ -10,37 +19,7 @@ export default function App() {
         main header
       </div>
       <CreateItemForm />
-      <Suspense fallback={<ItemListSkeleton />}>
-        <FirstPage />
-      </Suspense>
+      <ItemFeed pageSize={PAGE_SIZE} />
     </div>
-  );
-}
-
-/**
- * 첫 페이지만 서버에서 렌더한다. 초기 페인트가 서버 HTML 로 나가고, 클라이언트
- * 피드는 이걸 시작점으로 받아 이어붙인다 (라이브러리의 initialData 와 같은 역할).
- */
-async function FirstPage() {
-  const { items, nextCursor } = await listItems();
-
-  return (
-    <ItemFeed
-      initialItems={items}
-      initialCursor={nextCursor}
-      pageSize={PAGE_SIZE}
-    />
-  );
-}
-
-function ItemListSkeleton() {
-  return (
-    <ul className="flex flex-col">
-      {Array.from({ length: PAGE_SIZE }, (_, index) => (
-        <li key={index} className="p-3 border-b">
-          <div className="h-5 w-32 rounded bg-foreground/10 animate-pulse" />
-        </li>
-      ))}
-    </ul>
   );
 }
