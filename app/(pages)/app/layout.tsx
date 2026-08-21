@@ -1,5 +1,6 @@
 import AppFooter from "@/app/_components/AppFooter";
 import { SsgoiProvider } from "@/app/_components/SsgoiProvider";
+import ScrollContainer from "@/app/_components/ScrollContainer";
 import { SsgoiRouteBoundary } from "@/app/_components/SsgoiRouteBoundary";
 import Link from "next/link";
 
@@ -25,7 +26,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
                   <Link href="/app/root3">root3</Link>
                 </nav>
               </aside>
-              <div className="flex flex-col bg-background w-full  overflow-auto overflow-x-clip">
+              <ScrollContainer className="relative flex flex-col bg-background w-full overflow-auto overflow-x-clip">
                 {/* 탭 이동 시 key 가 바뀐다 → 콘텐츠만 axis.
                 AppFooter 는 두 boundary "사이"에 있어야 탭바가 제자리에 남는다. */}
                 <SsgoiRouteBoundary
@@ -34,7 +35,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
                 >
                   {children}
                 </SsgoiRouteBoundary>
-              </div>
+              </ScrollContainer>
             </div>
             <AppFooter />
           </div>
