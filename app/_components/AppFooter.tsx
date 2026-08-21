@@ -7,7 +7,7 @@ export default function AppFooter() {
   const pathname = usePathname();
 
   return (
-    <footer className="border-t sticky bottom-0 left-0 bg-white">
+    <footer className="md:hidden border-t sticky bottom-0 left-0 bg-white">
       {!pathname.includes("/child") && (
         <nav className="flex items-center justify-evenly h-13">
           <Link href="/app" replace>

@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { isChildRoute } from "./ssgoi-config";
+import { isChildRoute } from "../ssgoi.config";
 
 // app-shell 은 탭 라우트 전체에서 key 를 공유한다. key 가 안 바뀌면 React 가
 // 언마운트하지 않으므로 헤더/푸터가 탭 이동 중 제자리에 남는다.

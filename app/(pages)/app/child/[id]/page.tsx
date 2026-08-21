@@ -1,4 +1,4 @@
-import BackButton from "@/app/components/BackButton";
+import BackButton from "@/app/_components/BackButton";
 
 export default async function Child({ params }: PageProps<"/app/child/[id]">) {
   const { id } = await params;
